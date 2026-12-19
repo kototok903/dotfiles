@@ -1,8 +1,11 @@
+export PATH="$HOME/.local/bin:$PATH"
+
+# Completions
+autoload -Uz compinit && compinit
+
 # Plugins
 source /opt/homebrew/share/zsh-autosuggestions/zsh-autosuggestions.zsh
 source /opt/homebrew/share/zsh-syntax-highlighting/zsh-syntax-highlighting.zsh
-
-export PATH="$HOME/.local/bin:$PATH"
 
 # Aliases
 alias ll='ls -laFh'
@@ -44,7 +47,10 @@ zle-line-init() {
 
   # Redraw the finished prompt in its short form
   local saved_prompt=$PROMPT saved_rprompt=$RPROMPT
-  PROMPT=$'\n''$(starship module character --status="${STARSHIP_CMD_STATUS:-}")'
+  local transient='$(starship module character --status="${STARSHIP_CMD_STATUS:-}")'
+  # Swap only Starship's part, keeping markers that VS Code wrap around the prompt
+  PROMPT=${PROMPT/\$\(*starship*prompt*\)/$transient}
+  [[ $PROMPT == $saved_prompt ]] && PROMPT=$transient
   RPROMPT=''
   zle .reset-prompt
   PROMPT=$saved_prompt RPROMPT=$saved_rprompt

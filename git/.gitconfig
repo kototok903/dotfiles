@@ -5,4 +5,4 @@
     yeet = !git add -A && git commit
     ship = "!f() { git add -A && git commit \"$@\" && git push; }; f"
 [include]
-	path = ~/.gitconfig.local
+    path = ~/.gitconfig.local

@@ -1,5 +1,7 @@
 "$schema" = 'https://starship.rs/config-schema.json'
 
+# A setup that mostly mimics my previous Powerlevel10K one
+
 format = """
 $os\
 $username\
@@ -78,8 +80,8 @@ untracked = "[?$count ](blue)"
 
 [fill]
 # disabled = true
-symbol = " "
-style = "bright-black"
+symbol = " " # "·"
+style = "white"
 
 [status]
 disabled = false
