@@ -1,0 +1,205 @@
+"$schema" = 'https://starship.rs/config-schema.json'
+
+format = """
+$os\
+$username\
+$hostname\
+$directory\
+$git_branch\
+$git_status\
+$git_commit\
+$git_state\
+$git_metrics\
+$fill\
+$status\
+$cmd_duration\
+$jobs\
+$time
+$character"""
+
+# Before branch:
+# ${custom.github}\
+# ${custom.gitlab}\
+# ${custom.bitbucket}\
+# ${custom.codeberg}\
+
+[os]
+disabled = false
+style = "bright-white"
+
+[username]
+format = "[$user]($style)"
+style_user = "bright-white"
+style_root = "red"
+
+[hostname]
+format = "[@$hostname]($style)"
+style = "bright-white"
+ssh_symbol = " "
+
+[directory]
+format = '[ $path]($style)[$read_only]($read_only_style) '
+style = "blue"
+read_only = " 󰌾"
+truncation_symbol = "…/"
+truncation_length = 4
+truncate_to_repo = false
+fish_style_pwd_dir_length = 1
+
+[git_branch]
+format = "[$symbol$branch]($style) "
+style = "green"
+symbol = " "
+only_attached = true
+
+[git_commit]
+format = "[@$hash$tag]($style) "
+style = "green"
+tag_disabled = false
+tag_symbol = " " # " #"
+
+[git_state]
+style = "yellow"
+
+[git_status]
+# format = "([$all_status$ahead_behind]($style) )"
+# style = "yellow"
+format = "($ahead_behind$all_status)"
+ahead = "[⇡$count ](green)"
+behind = "[⇣$count ](green)"
+diverged = "[⇣$behind_count⇡$ahead_count ](green)"
+stashed = "[*$count ](green)" # \$
+conflicted = "[~$count ](red)" # =
+staged = "[+$count ](yellow)"
+modified = "[!$count ](yellow)"
+renamed = "[»$count ](yellow)"
+deleted = "[✘$count ](yellow)"
+untracked = "[?$count ](blue)"
+
+[fill]
+# disabled = true
+symbol = " "
+style = "bright-black"
+
+[status]
+disabled = false
+symbol = "✘ " # " "
+style = "red"
+# format = "[$symbol$common_meaning$signal_name$maybe_int]($style) " # meaning or int
+format = "[$symbol($common_meaning )($signal_name )$int]($style) " # both meaning and int
+pipestatus = true
+pipestatus_separator = "|"
+pipestatus_segment_format = "$status"
+pipestatus_format = "[$symbol$pipestatus]($style) "
+
+[cmd_duration]
+format = "[$duration]($style) "
+style = "yellow"
+
+[time]
+# disabled = false
+time_format = "%H:%M:%S"
+style = "cyan"
+format = "[$time]($style)"
+
+# Nerd Font symbols (from preset)
+
+[direnv]
+symbol = " "
+
+[os.symbols]
+AIX = " "
+AlmaLinux = " "
+Alpaquita = " "
+Alpine = " "
+ALTLinux = " "
+Amazon = " "
+Android = " "
+AOSC = " "
+Arch = " "
+Artix = " "
+Bazzite = " "
+Bluefin = " "
+CachyOS = " "
+CentOS = " "
+Debian = " "
+DragonFly = " "
+Elementary = " "
+Emscripten = " "
+EndeavourOS = " "
+Fedora = " "
+FreeBSD = " "
+Garuda = " "
+Gentoo = " "
+HardenedBSD = "󰞌 "
+Hurd = " "
+Illumos = " "
+InstantOS = " "
+Ios = "󰀷 "
+Kali = " "
+KDENeon = " "
+Linux = " "
+Mabox = " "
+Macos = " "
+Manjaro = " "
+Mariner = " "
+MidnightBSD = " "
+Mint = " "
+NetBSD = " "
+NixOS = " "
+Nobara = " "
+OpenBSD = " "
+OpenCloudOS = " "
+openEuler = " "
+openSUSE = " "
+OracleLinux = "󰺡 "
+PikaOS = " "
+Pop = " "
+Raspbian = " "
+Redhat = "󱄛 "
+RedHatEnterprise = "󱄛 "
+Redox = "󰀘 "
+RockyLinux = " "
+Solus = " "
+SUSE = " "
+Ubuntu = " "
+Ultramarine = " "
+Unknown = " "
+Uos = " "
+Void = " "
+Windows = "󰍲 "
+Zorin = " "
+
+# Git provider icons
+
+[custom.github]
+when = "git remote get-url origin 2>/dev/null | grep -q github.com"
+require_repo = true
+shell = ["sh"]
+symbol = "\uf113 "
+style = "green"
+format = "[$symbol]($style)"
+
+[custom.gitlab]
+when = "git remote get-url origin 2>/dev/null | grep -q gitlab.com"
+require_repo = true
+shell = ["sh"]
+symbol = "\uf296 "
+style = "green"
+format = "[$symbol]($style)"
+
+[custom.bitbucket]
+when = "git remote get-url origin 2>/dev/null | grep -q bitbucket.org"
+require_repo = true
+shell = ["sh"]
+symbol = "\uf171 "
+style = "green"
+format = "[$symbol]($style)"
+
+[custom.codeberg]
+when = "git remote get-url origin 2>/dev/null | grep -q codeberg.org"
+require_repo = true
+shell = ["sh"]
+symbol = "\uf330 "
+style = "green"
+format = "[$symbol]($style)"
